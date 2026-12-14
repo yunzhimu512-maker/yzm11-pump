@@ -11,8 +11,9 @@
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
 
-// A one-line comment describing what this entrypoint does: it runs the conservative
-// deterministic momentum strategy against the pump.fun replay harness.
+// Entrypoint: wires the conservative deterministic momentum strategy to the
+// agent-fun/replay/v2 harness. All trading logic lives in strategy.ts; this file
+// intentionally stays minimal so the graded action log is stable and easy to audit.
 await runBot(createStrategy(DEFAULT_PARAMS));
 
 // Revision note: keep this file minimal; all trading logic is in strategy.ts.
